@@ -21,4 +21,7 @@ Box-PGD implements the nominal relaxation. The controlled extension changes the 
 to 0.25, 0.5, 1 or 1.5 times the marginal 95% radius. Paired comparisons hold the
 observations, channel estimate, ridge and box fixed. The 95% target concerns a single
 channel matrix under the assumed noise model. Hard decisions map zero to bit 0.
-The independent KKT audit uses only seed 7101, frame 0 at Rayleigh 10 dB.
+The single-frame demo uses seed 7101, frame 0 at Rayleigh 10 dB.
+The separate clipping comparison uses seeds 12101–12105 and 20 frames per seed
+at each of the 15 matched conditions. Its first Rayleigh 10 dB frame supplies
+the appendix example. Both demos include numerical checks of the PGD output.

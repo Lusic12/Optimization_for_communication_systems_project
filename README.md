@@ -2,28 +2,25 @@
 
 Phan Anh Minh · ELEC5130 · Optimization for Communication Systems
 
-[Protocol](PROJECT_SETUP.md) · [Tiếng Việt](README_VI.md) · [Notebook](DEMO_CONVEX.ipynb) · [Solution plots](results/solution_study/solution_figures.pdf) · [Street scene](results/street/street.png)
+[Protocol](PROJECT_SETUP.md) · [Tiếng Việt](README_VI.md) · [Method walkthrough in Vietnamese](EXPLAIN_VI.md) · [Notebook](DEMO_CONVEX.ipynb) · [Solution plots](results/solution_study/solution_figures.pdf) · [Street scene](results/street/street.png)
 
 Does minimizing a worst-case residual also reduce bit errors? This project compares convex receivers on the same noisy pilot and payload observations in a 2 × 4 QPSK MIMO-OFDM link.
 
 | Reproduced method | Our contribution |
 |---|---|
 | Box-regularized least squares (Box-RLS) | Adapt the box to complex QPSK with pilot-derived channel estimates in Sionna. |
-| Projected gradient descent (PGD) | Check the minimizer against an independent active-set solver and certify bit signs using the duality gap. |
-| Robust least squares | Change only the uncertainty radius, compare both solutions under one objective and count corrected, introduced and tied decisions. |
+| Projected gradient descent (PGD) | Compare the box solution with a single clipping of the LMMSE estimate on the same observations. |
+| Robust least squares | Vary the uncertainty radius, score both estimates at the same radius and measure the net change in bit errors on zero and nonzero outputs. |
 
-The reproduction is at the method level. We generated the curves for this link. The paper gives the derivations, references and AI use declaration. The manuscript and slides are separate from this repository.
+The reproduction is at the method level. We generated the curves for this link. The paper describes the model, methods, references and AI use. The manuscript and slides are separate from this repository.
 
 ## Verify the results without installing Sionna
 
-Run all commands from the repository root with Python 3.11. The first two scripts use only the standard library.
+Run the following from the repository root with Python 3.11. This command uses only the standard library.
 
-```sh
-python scripts/verify_archive.py
-python scripts/check_solution_study.py
-```
+    python scripts/verify_archive.py
 
-The first check verifies the recorded source and log hashes, checks the main configurations, and recomputes every BER from the archived frames. Expect **33,600** main and **6,144** follow-up frame-method records. The second check verifies the source hashes and recomputes the summary from 1,500 additional frames generated on Linux. It should report 1,151,893 certified signs out of 1,152,000 and zero sign disagreements with the KKT solution.
+It checks recorded source and log hashes, verifies the main configurations and recomputes BER from 33,600 main and 6,144 follow-up records. Each record covers one detector on one frame. This is a check of the archived measurements. The simulation commands below generate new frames from the configured seeds.
 
 ### Main study at Rayleigh 10 dB
 
@@ -34,7 +31,7 @@ The first check verifies the recorded source and log hashes, checks the main con
 | Robust95 | 5,630 | 3.665% |
 | ML16 with estimated CSI | 1,579 | 1.028% |
 
-In the [main summary](results/final_study/summary.csv), filter for `rayleigh_10db` and `robust_1`. The mean worst-case cost falls from 2.7986 (`pgd_same_objective`) to 2.5118 (`objective`), while the BER rises. Both costs use the same 95% radius. A certified sign concerns numerical accuracy relative to the exact optimizer. It can still disagree with the transmitted bit.
+In the [main summary](results/final_study/summary.csv), filter for `rayleigh_10db` and `robust_1`. The mean worst-case cost falls from 2.7986 (`pgd_same_objective`) to 2.5118 (`objective`), while the BER rises. Both costs use the same 95% radius. On this link, Box-PGD made 433 fewer errors than LMMSE and 438 more than plug-in ML16. At TDL-D 0 dB a smaller radius (0.25 times the reference) gave lower observed BER than Box-PGD. The results depend on the channel, SNR and radius.
 
 ## Solve one frame
 
@@ -45,7 +42,7 @@ python -m pip install numpy==2.4.6 scipy==1.17.1 clarabel==0.11.1
 python scripts/demo_qp.py --solve
 ```
 
-The demo uses [stored observations](results/paper/input_frame.npz) from seed 7101, frame 0 at Rayleigh 10 dB. It runs PGD from zero, enumerates 81 active sets per vector and solves Robust95 with Clarabel. Expect 768 certified signs, 12 Box-PGD errors and 60 Robust95 errors. Omit `--solve` for a NumPy-only check using the stored robust solution. The fallback solver requires CVXPY from the full installation.
+The demo uses [stored observations](results/paper/input_frame.npz) from seed 7101, frame 0 at Rayleigh 10 dB. It runs PGD from zero and solves Robust95 with Clarabel. Expect 17 LMMSE errors, 12 Box-PGD errors and 60 Robust95 errors out of 768 bits. These counts illustrate one frame. Omit `--solve` for a NumPy-only check using the stored robust solution. The fallback solver requires CVXPY from the full installation.
 
 Open [DEMO_CONVEX.html](DEMO_CONVEX.html) locally for a Vietnamese walkthrough with precomputed steps. The notebook and HTML illustrate the separate seed 12101 example from the appendix.
 
@@ -91,6 +88,14 @@ python scripts/verify_paper_rerun.py --study-rerun reproduced/main --followup-re
 ```
 
 The final check compares source hashes, versions, configurations, discrete outcomes and floating-point tolerances with the reference runs. See the [archived comparison](results/paper/environment_rerun.json). Floating-point results can vary across platforms. If a check fails, inspect the reported field and the two `experiment.json` files before interpreting the difference.
+
+## Optional numerical checks
+
+The receiver estimates symbols using PGD or the conic solver. The demo also reports an independent active-set (KKT) reference and a duality-gap check. These diagnostics compare numerical solutions. They do not select the detected bits or measure BER.
+
+    python scripts/check_solution_study.py
+
+This standard-library command checks the additional Linux archive of 1,500 frames across 15 conditions. It verifies source hashes and compares summaries with the frame logs. The recorded signs agree with the reference in this sample. The 107 signs left undecided by the numerical bound are included in that comparison.
 
 ## Additional Sionna experiments
 

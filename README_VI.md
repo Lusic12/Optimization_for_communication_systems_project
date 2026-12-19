@@ -20,7 +20,7 @@ python scripts/check_solution_study.py
 ```
 
 - Lệnh đầu kiểm tra mã nguồn, cấu hình chính và log, sau đó tính lại BER từ 33.600 bản ghi chính và 6.144 bản ghi với seed mới. Mỗi bản ghi ứng với một phương pháp trên một frame.
-- Lệnh sau đối chiếu 1.500 frame độc lập giữa Linux và macOS. Có 1.151.893 trên 1.152.000 dấu được chứng nhận. Khi so trực tiếp với nghiệm KKT, số dấu khác nhau bằng 0.
+- Lệnh sau kiểm tra mã nguồn và tính lại bảng tổng hợp từ 1.500 frame bổ sung đã mô phỏng trên Linux. Có 1.151.893 trên 1.152.000 dấu được chứng nhận. Khi so trực tiếp với nghiệm KKT, số dấu khác nhau bằng 0.
 
 Trong [bảng chính](results/final_study/summary.csv), tại Rayleigh 10 dB, Box-PGD có 2.017 lỗi so với 2.450 của LMMSE trên cùng 153.600 bit. Robust95 giảm giá trị trung bình của cùng hàm mục tiêu từ 2,7986 xuống 2,5118 nhưng có 5.630 lỗi. Chi phí tái tạo tín hiệu và số lỗi bit đo hai đại lượng khác nhau.
 
@@ -35,7 +35,7 @@ Với seed 7101, frame 0, nghiệm Box-PGD có 12 lỗi và Robust95 có 60 lỗ
 
 ## Chạy mô phỏng và dựng lại hình
 
-Trong môi trường Python 3.11, chạy các lệnh sau trên Linux hoặc macOS.
+Trong môi trường Python 3.11, chạy các lệnh sau trên Linux.
 
 ```sh
 python -m pip install -r requirements-final.txt
@@ -49,7 +49,7 @@ python scripts/plot_box_geometry.py --output reproduced/paper
 python scripts/create_paper_inputs.py --output reproduced/paper
 ```
 
-Lượt thử dùng 5 điều kiện và 20 frame để kiểm tra quy trình. Bốn lệnh cuối dùng dữ liệu gốc để dựng lại phân tích và hình. Kết quả mới nằm trong `reproduced/`. Các giá trị dấu phẩy động có thể chênh nhẹ giữa Linux và macOS. Đối chiếu số lỗi nguyên của từng phương pháp và phiên bản thư viện trước khi so sánh chi phí.
+Lượt thử dùng 5 điều kiện và 20 frame để kiểm tra quy trình. Bốn lệnh cuối dùng dữ liệu gốc để dựng lại phân tích và hình. Kết quả mới nằm trong `reproduced/`. Các giá trị dấu phẩy động có thể chênh nhẹ khi thay đổi môi trường chạy. Đối chiếu số lỗi nguyên của từng phương pháp và phiên bản thư viện trước khi so sánh chi phí.
 
 Xem [README.md](README.md) để chạy đủ 21 điều kiện, hai điều kiện với seed mới, kiểm tra kết quả theo từng frame và dựng lại cảnh phố.
 

@@ -23,7 +23,7 @@ python scripts/verify_archive.py
 python scripts/check_solution_study.py
 ```
 
-The first check verifies the recorded source and log hashes, checks the main configurations, and recomputes every BER from the archived frames. Expect **33,600** main and **6,144** follow-up frame-method records. The second check compares 1,500 additional Linux and macOS frames. It should report 1,151,893 certified signs out of 1,152,000 and zero sign disagreements with the KKT solution.
+The first check verifies the recorded source and log hashes, checks the main configurations, and recomputes every BER from the archived frames. Expect **33,600** main and **6,144** follow-up frame-method records. The second check verifies the source hashes and recomputes the summary from 1,500 additional frames generated on Linux. It should report 1,151,893 certified signs out of 1,152,000 and zero sign disagreements with the KKT solution.
 
 ### Main study at Rayleigh 10 dB
 

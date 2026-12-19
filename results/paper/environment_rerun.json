@@ -1,0 +1,28 @@
+{
+  "study": {
+    "conditions": 21,
+    "records": 33600,
+    "distinct_frames": 4200,
+    "frames_per_condition": 200,
+    "bits_per_condition_method": 153600,
+    "archives_byte_equal": true,
+    "original_sha256": "80da0b20812512f302615fb48c35a30bef62aeb4213c0a9fd7ca67b586e50a33",
+    "rerun_sha256": "80da0b20812512f302615fb48c35a30bef62aeb4213c0a9fd7ca67b586e50a33",
+    "max_abs_numerical_difference": 0.0,
+    "solver_checks": 6409,
+    "baseline_and_rerun_bit_errors_equal": true
+  },
+  "followup": {
+    "conditions": 2,
+    "records": 6144,
+    "distinct_frames": 768,
+    "frames_per_condition": 384,
+    "bits_per_condition_method": 294912,
+    "archives_byte_equal": true,
+    "original_sha256": "b006e99237f5a5a69667dbd7b788d2c0b75d48880445f10d741c76b36aa53981",
+    "rerun_sha256": "b006e99237f5a5a69667dbd7b788d2c0b75d48880445f10d741c76b36aa53981",
+    "max_abs_numerical_difference": 0.0,
+    "solver_checks": 742,
+    "baseline_and_rerun_bit_errors_equal": true
+  }
+}

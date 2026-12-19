@@ -1,0 +1,17 @@
+{
+  "seeds": [7101, 7102, 7103, 7104, 7105],
+  "frames_per_seed": 40,
+  "batch_frames": 20,
+  "bootstrap_repeats": 3000,
+  "radius_scales": [0.25, 0.5, 1.0, 1.5],
+  "snr_db": [0, 5, 10, 15, 20],
+  "channels": ["rayleigh", "tdl_a", "tdl_d"],
+  "stress_cases_at_rayleigh_10db": {
+    "pilot_half": {"pilot_power": 0.5},
+    "pilot_double": {"pilot_power": 2.0},
+    "noise_underestimated": {"assumed_noise_scale": 0.5},
+    "noise_overestimated": {"assumed_noise_scale": 2.0},
+    "correlated_pilot": {"pilot_noise_correlation": 0.75},
+    "aged_pilot": {"pilot_channel_correlation": 0.95}
+  }
+}

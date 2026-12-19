@@ -1,0 +1,152 @@
+{
+  "config": {
+    "seeds": [
+      9101,
+      9102,
+      9103,
+      9104,
+      9105,
+      9106
+    ],
+    "frames_per_seed": 64,
+    "batch_frames": 20,
+    "bootstrap_repeats": 3000,
+    "radius_scales": [
+      0.25,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "snr_db": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "channels": [
+      "rayleigh",
+      "tdl_a",
+      "tdl_d"
+    ],
+    "stress_cases_at_rayleigh_10db": {
+      "pilot_half": {
+        "pilot_power": 0.5
+      },
+      "pilot_double": {
+        "pilot_power": 2.0
+      },
+      "noise_underestimated": {
+        "assumed_noise_scale": 0.5
+      },
+      "noise_overestimated": {
+        "assumed_noise_scale": 2.0
+      },
+      "correlated_pilot": {
+        "pilot_noise_correlation": 0.75
+      },
+      "aged_pilot": {
+        "pilot_channel_correlation": 0.95
+      }
+    }
+  },
+  "base": {
+    "name": "canonical_2tx4rx_pilot_receiver",
+    "num_tx": 2,
+    "num_rx": 4,
+    "num_ofdm_symbols": 14,
+    "fft_size": 16,
+    "subcarrier_spacing_hz": 30000,
+    "pilot_symbols": [
+      0,
+      1
+    ],
+    "pilot_power_per_active_symbol": 1.0,
+    "data_total_power_per_symbol": 1.0,
+    "frame_energy_per_subcarrier": 14.0,
+    "primary_channel": "rayleigh",
+    "snr_db": [
+      0.0,
+      10.0,
+      20.0
+    ],
+    "holdout_channel": "tdl_a",
+    "holdout_snr_db": 10.0,
+    "frames_per_seed": 64,
+    "seeds": [
+      6101,
+      6102,
+      6103
+    ],
+    "batch_frames": 16,
+    "noise_variance": "N0 = 10^(-Pbar_over_N0_dB/10), Pbar=1",
+    "regularization": "lambda=N0 for unit-QPSK variable z and effective A=sqrt(Pdata/Nt)*Hhat",
+    "pgd_relative_mapping_tolerance": 1e-05,
+    "pgd_max_steps": 3000,
+    "robust_marginal_coverage": 0.95,
+    "robust_radius": "sqrt(Pdata/Nt)*sqrt(N0/Ppilot * chi2.ppf(0.95,2*Nr*Nt)/2)",
+    "detectors": [
+      "plugin_lmmse",
+      "nominal_pgd",
+      "robust95_cvx",
+      "plugin_ml16"
+    ],
+    "bootstrap_repeats": 2000,
+    "device": "cpu",
+    "assumptions": "Uncoded QPSK; frequency-domain Sionna OFDMChannel; static H within frame, perfect synchronization; no ICI/ISI, CP energy, coding, physical link budget or hardware energy measurement. The frame is a mathematical 14-symbol block, not full 5G NR.",
+    "comparison_scope": "One antenna configuration only; SNR is the main axis. TDL-A at one frozen operating point is a limited channel-transfer check, not an antenna sweep. All detectors in each condition see identical y, Hhat, noise variance and payload bits."
+  },
+  "cases": [
+    {
+      "case": "rayleigh_10db",
+      "channel": "rayleigh",
+      "snr_db": 10,
+      "family": "matched"
+    },
+    {
+      "case": "tdl_d_0db",
+      "channel": "tdl_d",
+      "snr_db": 0,
+      "family": "matched"
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_final_study.py": "9df0c5e626f06cdb1a5c37d874be9f9a808e4b56816c1bd7546f0c41228b4230",
+    "scripts/run_canonical_receiver.py": "299cb3f06c3ae44a23dd9e86ede2d42321c5bbdf1ba321c81c7f16143ef9b8ce",
+    "scripts/run_pilot_ofdm.py": "041b4d53e47754f5c8cf9174a8f00d5a0a6cb37ffbdfeda902b5d7f531aef004",
+    "src/commopt_sionna/conic_receiver.py": "a2ad3c6db68633ab7c604c2af1a5fa298703074d9944723dfd4be7b2629c6839",
+    "src/commopt_sionna/robust_subprocess.py": "834d28ed39ff19f4482619823ee9732b184eb24425a090b04f7432eff72d0bf8",
+    "src/commopt_sionna/robust_worker.py": "ce14cc2de499dc03a9559987c52e23489e68435922beffd048595f7c81d143cd",
+    "src/commopt_sionna/convex_receiver.py": "ebddf635abaed8a2f6bbba3b062c4d30bdb581e9c1b8a48dd511008e67153fcf",
+    "scripts/run_paper_replication.py": "046c2d0da44378884815a5b119962abbed100987900f074c5d0a053b74f89090"
+  },
+  "versions": {
+    "sionna-no-rt": "2.2.0",
+    "torch": "2.10.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1"
+  },
+  "configuration_signature": "a25bd41c828003869bff6f1c25ee527d5e17fbd7ca1dc1b21a9485c0724a50d3",
+  "frames": 768,
+  "records": 6144,
+  "contrasts": [
+    [
+      "rayleigh_10db",
+      "box_pgd",
+      "lmmse"
+    ],
+    [
+      "rayleigh_10db",
+      "robust_1",
+      "box_pgd"
+    ],
+    [
+      "tdl_d_0db",
+      "robust_0.25",
+      "box_pgd"
+    ]
+  ],
+  "selection": "Three contrasts chosen after inspecting the original study; fresh seeds and fixed settings."
+}

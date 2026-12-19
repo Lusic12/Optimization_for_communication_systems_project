@@ -1,0 +1,106 @@
+{
+  "case": "rayleigh_10db",
+  "snr_db": 10,
+  "seed": 7101,
+  "sim_seed": 71010000,
+  "frame": 0,
+  "illustrated_tone": 0,
+  "resource_elements": 192,
+  "bits": 768,
+  "epsilon95": 0.8108055809635291,
+  "noise_variance": 0.1,
+  "pgd_mapping_max": 9.473671162216473e-06,
+  "archived_methods_matched": 8,
+  "frame_energy_per_tone": 13.999999046325684,
+  "versions": {
+    "sionna-no-rt": "2.2.0",
+    "torch": "2.10.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1"
+  },
+  "solutions": [
+    {
+      "method": "lmmse",
+      "box_feasible": false,
+      "bit_errors": 17,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.2898572468849809,
+      "robust95_cost": 2.9157573412361315
+    },
+    {
+      "method": "clipped_lmmse",
+      "box_feasible": true,
+      "bit_errors": 17,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.3672170560540695,
+      "robust95_cost": 2.885449568111691
+    },
+    {
+      "method": "box_pgd",
+      "box_feasible": true,
+      "bit_errors": 12,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.33372807646804326,
+      "robust95_cost": 2.8039088099333536
+    },
+    {
+      "method": "ml16",
+      "box_feasible": true,
+      "bit_errors": 2,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.5256332930490288,
+      "robust95_cost": 4.415642701019166
+    },
+    {
+      "method": "oracle_ml16",
+      "box_feasible": true,
+      "bit_errors": 0,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.527518549802687,
+      "robust95_cost": 4.422298940496006
+    },
+    {
+      "method": "robust_0.25",
+      "box_feasible": true,
+      "bit_errors": 13,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.3377822677363169,
+      "robust95_cost": 2.6863527500826923
+    },
+    {
+      "method": "robust_0.5",
+      "box_feasible": true,
+      "bit_errors": 13,
+      "total_bits": 768,
+      "exact_zero_vectors": 0,
+      "nominal_cost": 0.358445982604594,
+      "robust95_cost": 2.555094404816617
+    },
+    {
+      "method": "robust_1",
+      "box_feasible": true,
+      "bit_errors": 60,
+      "total_bits": 768,
+      "exact_zero_vectors": 11,
+      "nominal_cost": 0.4764825654958859,
+      "robust95_cost": 2.42894970544033
+    },
+    {
+      "method": "robust_1.5",
+      "box_feasible": true,
+      "bit_errors": 132,
+      "total_bits": 768,
+      "exact_zero_vectors": 41,
+      "nominal_cost": 0.6586224817628293,
+      "robust95_cost": 2.5376963195468654
+    }
+  ]
+}

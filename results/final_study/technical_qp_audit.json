@@ -1,0 +1,17 @@
+{
+  "conditions": 15,
+  "vectors": 57600,
+  "seed": 7101,
+  "max_scaled_gap_bound": 1.4623091524232314e-05,
+  "rayleigh_10db": {
+    "case": "rayleigh_10db",
+    "vectors": 3840,
+    "batch_steps": 135,
+    "max_mapping": 9.987164365055174e-06,
+    "max_scaled_gap_bound": 1.4369930588180458e-05,
+    "mean_objective_gain_vs_clip": 0.00830440712910757,
+    "max_objective_gain_vs_clip": 0.23336635986967158,
+    "unconstrained_vectors_outside_box": 3031,
+    "bit_decisions_changed": 60
+  }
+}

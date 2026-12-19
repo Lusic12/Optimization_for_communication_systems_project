@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "conditions": 2,
+  "frames_per_condition": 384,
+  "total_frames": 768,
+  "records": 6144,
+  "bits_per_condition_method": 294912,
+  "checks_against_cvxpy": 742,
+  "max_relative_cvx_gap": 3.233556810919644e-08,
+  "max_pgd_mapping": 9.979201588957875e-06,
+  "solver_fallback_vectors": 14,
+  "max_relative_objective_increase": 2.918212305022954e-09,
+  "note": "Intervals are pointwise paired seed-stratified frame bootstrap, without multiple-comparison correction."
+}

@@ -1,0 +1,6 @@
+# Preserve the source bytes used by the experiment manifests.
+*.py text eol=lf
+*.json text eol=lf
+*.csv -text
+*.gz binary
+*.npz binary

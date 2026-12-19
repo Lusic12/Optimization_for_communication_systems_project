@@ -17,3 +17,5 @@ results/paper/*_rerun/
 .ruff_cache/
 reproduced/
 results/**/blocks/
+/DEMO_CONVEX.html
+/scripts/walkthrough_template.html

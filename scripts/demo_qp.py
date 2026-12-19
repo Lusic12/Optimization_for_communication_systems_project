@@ -1,4 +1,4 @@
-"""Re-solve one frame without Torch, Sionna, CVXPY or archived active sets."""
+"""Replay the Rayleigh frame in Table 2 and compare it with the stored solutions."""
 from itertools import product
 from pathlib import Path
 import json
@@ -77,17 +77,15 @@ truth = data['qpsk'].reshape(-1,2)
 bits = np.c_[truth.real,truth.imag]<0
 print('Rayleigh 10 dB | seed 7101 | frame 0 | 192 vectors')
 print('Method             f          Phi95     bit errors / 768')
-for name,x in [('Ridge',ridge),('Clipped',np.clip(ridge,-c,c)),('Box-PGD',u),('KKT reference',ref),('Robust95',w)]:
+for name,x in [('LMMSE',ridge),('Clipped LMMSE',np.clip(ridge,-c,c)),('Box-PGD',u),('Plug-in ML16',saved('ml16')),('Robust95',w)]:
     print(f'{name:16s} {cost(x).mean()/2:.6f}   {cost(x,eps).mean():.6f}   {np.sum((x<0)!=bits)}')
 print('Max box violation (PGD, Robust95)',violation)
-print('Max PGD objective error, dual bound, distance',err.max(),gap.max(),norm(u-ref).max())
-print('Sign disagreements vs KKT',np.sum((u<0)!=(ref<0)))
-print('Certified zero vectors',zero.sum())
+print('Robust95 zero vectors',zero.sum(),'of',len(w))
 check((u<0)==(ref<0),'Sign disagreement')
 radius = np.sqrt(2*np.maximum(gap,0)/np.linalg.eigvalsh(Q)[:,0])
 stable = abs(u)>radius[:,None]
 check((u[stable]<0)==(ref[stable]<0),'Sign certificate')
-print('Signs certified by strong convexity',stable.sum(), 'of',u.size)
+
 
 # Optional live conic solve using the original project implementation.
 import sys

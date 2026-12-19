@@ -1,18 +1,18 @@
-# Convex box and minimax detection with pilot-derived CSI
+# Box-Constrained and Robust QPSK Detection in MIMO-OFDM
 
 Phan Anh Minh · ELEC5130 · Optimization for Communication Systems
 
-[Protocol](PROJECT_SETUP.md) · [Tiếng Việt](README_VI.md) · [Method walkthrough in Vietnamese](EXPLAIN_VI.md) · [Notebook](DEMO_CONVEX.ipynb) · [Solution plots](results/solution_study/solution_figures.pdf) · [Street scene](results/street/street.png)
+[Protocol](PROJECT_SETUP.md) · [Tiếng Việt](README_VI.md) · [Method walkthrough in Vietnamese](EXPLAIN_VI.md) · [Notebook](DEMO_CONVEX.ipynb)
 
 Does minimizing a worst-case residual also reduce bit errors? This project compares convex receivers on the same noisy pilot and payload observations in a 2 × 4 QPSK MIMO-OFDM link.
 
 | Reproduced method | Our contribution |
 |---|---|
-| Box-regularized least squares (Box-RLS) | Adapt the box to complex QPSK with pilot-derived channel estimates in Sionna. |
+| Box-constrained regularized least squares (Box-RLS) | Adapt the box to complex QPSK with pilot-derived channel estimates in Sionna. |
 | Projected gradient descent (PGD) | Compare the box solution with a single clipping of the LMMSE estimate on the same observations. |
 | Robust least squares | Vary the uncertainty radius, score both estimates at the same radius and measure the net change in bit errors on zero and nonzero outputs. |
 
-The reproduction is at the method level. We generated the curves for this link. The paper describes the model, methods, references and AI use. The manuscript and slides are separate from this repository.
+We reproduced the Box-RLS method and generated the curves for this link. The extension uses bounded channel errors. [Alrashdi et al. (2022)](https://doi.org/10.1109/OJCOMS.2022.3206894) · [El Ghaoui and Lebret (1997)](https://doi.org/10.1137/S0895479896298130)
 
 ## Verify the results without installing Sionna
 
@@ -42,9 +42,13 @@ python -m pip install numpy==2.4.6 scipy==1.17.1 clarabel==0.11.1
 python scripts/demo_qp.py --solve
 ```
 
-The demo uses [stored observations](results/paper/input_frame.npz) from seed 7101, frame 0 at Rayleigh 10 dB. It runs PGD from zero and solves Robust95 with Clarabel. Expect 17 LMMSE errors, 12 Box-PGD errors and 60 Robust95 errors out of 768 bits. These counts illustrate one frame. Omit `--solve` for a NumPy-only check using the stored robust solution. The fallback solver requires CVXPY from the full installation.
+The demo uses [stored observations](results/paper/input_frame.npz) from seed 7101, frame 0 at Rayleigh 10 dB. It runs PGD from zero and solves Robust95 with Clarabel. Both LMMSE and clipped LMMSE give 17 errors. Box-PGD gives 12, plug-in ML16 gives 2 and Robust95 gives 60 out of 768 bits. These counts illustrate one frame. Omit `--solve` for a NumPy-only check using the stored robust solution. The fallback solver requires CVXPY from the full installation.
 
-Open [DEMO_CONVEX.html](DEMO_CONVEX.html) locally for a Vietnamese walkthrough with precomputed steps. The notebook and HTML illustrate the separate seed 12101 example from the appendix.
+The [notebook](DEMO_CONVEX.ipynb) and Table 2 use this same frame. Payload indices start at zero after the two pilots. At (3, 3), Box-PGD corrects a bit that clipping misses. At (0, 4), Robust95 lowers the shared cost and makes one bit error.
+
+    python scripts/explain_frame.py
+
+This lists the five sign changes in the frame. To regenerate the notebook in the full environment, run `python scripts/build_walkthrough.py`.
 
 ## Install and test the simulation
 
@@ -89,30 +93,6 @@ python scripts/verify_paper_rerun.py --study-rerun reproduced/main --followup-re
 
 The final check compares source hashes, versions, configurations, discrete outcomes and floating-point tolerances with the reference runs. See the [archived comparison](results/paper/environment_rerun.json). Floating-point results can vary across platforms. If a check fails, inspect the reported field and the two `experiment.json` files before interpreting the difference.
 
-## Optional numerical checks
-
-The receiver estimates symbols using PGD or the conic solver. The demo also reports an independent active-set (KKT) reference and a duality-gap check. These diagnostics compare numerical solutions. They do not select the detected bits or measure BER.
-
-    python scripts/check_solution_study.py
-
-This standard-library command checks the additional Linux archive of 1,500 frames across 15 conditions. It verifies source hashes and compares summaries with the frame logs. The recorded signs agree with the reference in this sample. The 107 signs left undecided by the numerical bound are included in that comparison.
-
-## Additional Sionna experiments
-
-Run the independent 15-condition audit and replay the street channels using the supplied paths.
-
-```sh
-python scripts/run_solution_study.py --output reproduced/solution
-python scripts/plot_solution_study.py --results reproduced/solution
-mkdir -p reproduced/street
-cp results/street/paths.npz reproduced/street/
-python scripts/street_solution.py --output reproduced/street
-```
-
-Compare with the [solution summary](results/solution_study/summary.csv) and [street results](results/street/sites.csv). Seeds 12101–12105 give 1,451 clipped errors and 1,196 Box-PGD errors in 76,800 bits at Rayleigh 10 dB. The plots use 10,000 frame bootstrap draws per condition.
-
-To regenerate rays and the image on Linux, install `sionna-rt==2.2.0`, `mitsuba==3.9.1` and `drjit==1.5.0` in addition to the full environment. Run `python scripts/street_solution.py --trace --output reproduced/trace`. The three sites use a common normalized SNR to isolate channel geometry. The scene power setting does not predict coverage.
-
 ## Code map
 
 - [Link and study settings](configs/) specify pilots, budgets, SNRs and stress cases.
@@ -120,3 +100,15 @@ To regenerate rays and the image on Linux, install `sionna-rt==2.2.0`, `mitsuba=
 - [Tests](tests/) cover the receiver, pilot grid and solver handling.
 - [Frame logs and solver checks](results/final_study/) and [fresh-seed replication](results/paper/validation/) support the reported counts.
 - [Walkthrough source](scripts/walkthrough.py) contains the equations and runnable examples.
+
+## Optional street example
+
+The separate [street example](results/street/street.png) uses fixed ray-traced channels. To replay it from saved paths in the full environment, run
+
+```sh
+mkdir -p reproduced/street
+cp results/street/paths.npz reproduced/street/
+python scripts/street_solution.py --output reproduced/street
+```
+
+Compare with [the three sites](results/street/sites.csv). To regenerate the paths on Linux, install `sionna-rt==2.2.0`, `mitsuba==3.9.1` and `drjit==1.5.0`, then run `python scripts/street_solution.py --trace --output reproduced/trace`.

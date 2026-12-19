@@ -1,8 +1,8 @@
-# So sánh bộ thu Box-PGD và minimax trên Sionna
+# Tách tín hiệu QPSK trong MIMO-OFDM bằng tối ưu có ràng buộc hộp và tối ưu bền vững
 
 Phan Anh Minh · ELEC5130
 
-[README tiếng Anh và lệnh chạy đầy đủ](README.md) · [Giải thích phương pháp và ví dụ](EXPLAIN_VI.md) · [Thiết kế thực nghiệm](PROJECT_SETUP.md) · [Demo offline](DEMO_CONVEX.html) · [Notebook](DEMO_CONVEX.ipynb)
+[README tiếng Anh và lệnh chạy đầy đủ](README.md) · [Giải thích phương pháp và ví dụ](EXPLAIN_VI.md) · [Thiết kế thực nghiệm](PROJECT_SETUP.md) · [Notebook](DEMO_CONVEX.ipynb)
 
 ## Phần kế thừa và đóng góp
 
@@ -27,7 +27,7 @@ python -m pip install numpy==2.4.6 scipy==1.17.1 clarabel==0.11.1
 python scripts/demo_qp.py --solve
 ```
 
-Với seed 7101, frame 0, nghiệm Box-PGD có 12 lỗi và Robust95 có 60 lỗi trên 768 bit. Đây là ví dụ đơn lẻ, tách biệt với kết quả trung bình của 200 frame. Chạy không có `--solve` nếu chỉ cài NumPy. [Demo HTML](DEMO_CONVEX.html) và notebook giải thích ví dụ riêng trong phụ lục với seed 12101.
+Với seed 7101, frame 0, nghiệm Box-PGD có 12 lỗi và Robust95 có 60 lỗi trên 768 bit. Đây là ví dụ đơn lẻ, tách biệt với kết quả trung bình của 200 frame. Chạy không có `--solve` nếu chỉ cài NumPy. [Notebook](DEMO_CONVEX.ipynb) và Bảng 2 trong báo cáo đều dùng frame này. Chạy `python scripts/explain_frame.py` để xem năm bit được sửa. Trong môi trường đầy đủ, `python scripts/build_walkthrough.py` dựng lại notebook.
 
 ## Chạy mô phỏng và dựng lại hình
 
@@ -49,17 +49,8 @@ Lượt thử dùng 5 điều kiện và 20 frame để kiểm tra quy trình. B
 
 Xem [README.md](README.md) để chạy đủ 21 điều kiện, hai điều kiện với seed mới, kiểm tra kết quả theo từng frame và dựng lại cảnh phố.
 
-## Kiểm tra số học bổ sung
-
-Có thể chạy riêng lệnh sau để đối chiếu bảng tổng hợp với log 1.500 frame Linux trên 15 điều kiện.
-
-    python scripts/check_solution_study.py
-
-Các dòng KKT và duality gap trong demo dùng để đối chiếu nghiệm sau khi chạy PGD. Bộ thu lấy dấu trực tiếp từ ước lượng. Chỉ khi so với bit đã phát mới tính được BER.
-
 ## Dữ liệu kèm theo
 
 - [Thí nghiệm chính](results/final_study/) dùng seed 7101–7105. [Lượt kiểm tra](results/paper/validation/) dùng seed 9101–9106 tại Rayleigh 10 dB và TDL-D 0 dB.
 - [Phân tích](results/paper/) chứa các khoảng tin cậy, dữ liệu đầu vào của một frame, đồ thị và [đối chiếu hai lần chạy](results/paper/environment_rerun.json).
-- [Bốn đồ thị kiểm chứng nghiệm](results/solution_study/solution_figures.pdf) dùng seed 12101–12105. [Bảng số liệu](results/solution_study/summary.csv) tách riêng 15 điều kiện.
-- [Cảnh phố Sionna RT](results/street/street.png) và [kết quả ba vị trí thu](results/street/sites.csv) dùng cùng SNR chuẩn hóa để so sánh ảnh hưởng của hình học kênh.
+- Ví dụ tùy chọn về [cảnh phố Sionna RT](results/street/street.png) và [kết quả ba vị trí thu](results/street/sites.csv) dùng cùng SNR chuẩn hóa để so sánh ảnh hưởng của hình học kênh.

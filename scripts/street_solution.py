@@ -5,16 +5,59 @@ import argparse
 import json
 from importlib.metadata import version
 from pathlib import Path
+from itertools import product
 import numpy as np
 import torch
 from sionna.phy.channel import cir_to_ofdm_channel
-from run_solution_study import ROOT, C, mv, real, norm, require, kkt
 from run_pilot_ofdm import transmit_grid,pilot_ls
-from run_canonical_receiver import pgd_until_converged,write_csv
+from run_canonical_receiver import ROOT, pgd_until_converged, write_csv
 
+C = 1 / np.sqrt(2)
 OUT=ROOT/'results/street'
 TX=[-25.,-2.,5.]
 RX=[[0.,0.,1.5],[25.,3.,1.5],[30.,20.,1.5]]
+
+def require(test, name):
+    if not np.all(test):
+        raise ValueError(name)
+
+
+def real(z):
+    return np.concatenate((z.real, z.imag), axis=-1)
+
+
+def mv(matrix, vector):
+    return (matrix @ vector[..., None])[..., 0]
+
+
+def norm(vector):
+    return np.linalg.norm(vector, axis=1)
+
+
+def kkt(Q, p):
+    """Check the four real coordinates of the street example against box KKT."""
+    solution = np.empty_like(p)
+    remaining = np.arange(len(p))
+    for state in product([0, -1, 1], repeat=4):
+        if not len(remaining):
+            break
+        bounds = np.asarray(state)
+        free = bounds == 0
+        matrix, linear = Q[remaining], p[remaining]
+        candidate = np.tile(C * bounds, (len(remaining), 1))
+        if free.any():
+            rhs = (linear - mv(matrix, candidate))[:, free]
+            block = matrix[:, free][:, :, free]
+            candidate[:, free] = np.linalg.solve(block, rhs[..., None])[..., 0]
+        gradient = mv(matrix, candidate) - linear
+        residual = candidate - np.clip(candidate - gradient, -C, C)
+        feasible = np.abs(candidate).max(axis=1) <= C + 1e-12
+        valid = feasible & (np.abs(residual).max(axis=1) < 1e-10)
+        solution[remaining[valid]] = candidate[valid]
+        remaining = remaining[~valid]
+    require(len(remaining) == 0, "Missing KKT reference")
+    return solution
+
 
 def trace(out):
     import sionna.rt as rt

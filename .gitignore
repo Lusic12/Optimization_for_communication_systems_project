@@ -18,4 +18,6 @@ results/paper/*_rerun/
 reproduced/
 results/**/blocks/
 /DEMO_CONVEX.html
+/DEMO_CONVEX.ipynb
+/EXPLAIN_VI.md
 /scripts/walkthrough_template.html

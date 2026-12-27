@@ -1,0 +1,24 @@
+{
+  "frames": 384,
+  "bits_per_method": 294912,
+  "errors": {
+    "lmmse": 4823,
+    "box_pgd": 3997,
+    "cond_linear": 4644,
+    "cond_box": 4163,
+    "robust_1": 11401,
+    "ml16": 3006,
+    "bit_map": 2875
+  },
+  "covered_tones": 5844,
+  "all_covered": 171,
+  "critical": 2.6499806327519715,
+  "box_pgd": {
+    "worst_loss": 2.785702610516472,
+    "realized_loss": 0.5722610122530893
+  },
+  "robust_1": {
+    "worst_loss": 2.4943044013976556,
+    "realized_loss": 0.8910437931596138
+  }
+}

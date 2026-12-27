@@ -1,0 +1,74 @@
+{
+  "config": {
+    "seeds": [
+      10101,
+      10102,
+      10103,
+      10104,
+      10105,
+      10106
+    ],
+    "frames_per_seed": 64,
+    "batch_frames": 16
+  },
+  "cases": [
+    {
+      "case": "rayleigh_10db",
+      "channel": "rayleigh",
+      "snr_db": 10
+    }
+  ],
+  "system": "2x4, 16 tones, 2 pilots + 12 data, Pp=Pd=1, single-tone LS",
+  "shrink": 0.9090909090909091,
+  "effective_noise": 0.19090909090909092,
+  "radius": 0.8108055809635292,
+  "contrasts": [
+    [
+      "rayleigh_10db",
+      "box_pgd",
+      "lmmse"
+    ],
+    [
+      "rayleigh_10db",
+      "cond_linear",
+      "lmmse"
+    ],
+    [
+      "rayleigh_10db",
+      "cond_box",
+      "cond_linear"
+    ],
+    [
+      "rayleigh_10db",
+      "cond_box",
+      "box_pgd"
+    ],
+    [
+      "rayleigh_10db",
+      "robust_1",
+      "box_pgd"
+    ],
+    [
+      "rayleigh_10db",
+      "bit_map",
+      "ml16"
+    ],
+    [
+      "rayleigh_10db",
+      "cond_box",
+      "bit_map"
+    ]
+  ],
+  "bootstrap_seed": 31871,
+  "draws": 20000,
+  "max_pgd_mapping": 9.968493567776863e-06,
+  "robust_retries": 0,
+  "versions": {
+    "sionna-no-rt": "2.2.0",
+    "torch": "2.10.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1"
+  }
+}
